@@ -1,0 +1,160 @@
+renson
+
+`python
+"""
+Week5LinkedListRensonMatswaAkello.py
+--------------------------------------
+A complete implementation of a singly linked list in Python.
+Includes append, prepend, insert, delete, search, display, is_empty, and size methods.
+Each method is documented with parameters, return values, and time complexity.
+"""
+
+class Node:
+    """Class representing a single node in the linked list."""
+    def init(self, data):
+        self.data = data
+        self.next = None
+
+
+class SinglyLinkedList:
+    """Singly linked list supporting basic operations."""
+
+    def init(self):
+        self.head = None
+
+    def append(self, data):
+        """
+        Add element to the end of the list.
+        Time Complexity: O(n)
+        """
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+            return
+        current = self.head
+        while current.next:
+            current = current.next
+        current.next = new_node
+
+    def prepend(self, data):
+        """
+        Add element to the beginning of the list.
+        Time Complexity: O(1)
+        """
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    def insertatposition(self, data, pos):
+        """
+        Insert element at a specific position (0-based index).
+        Time Complexity: O(n)
+        """
+        if pos < 0:
+            raise IndexError("Position cannot be negative.")
+        new_node = Node(data)
+        if pos == 0:
+            self.prepend(data)
+            return
+        current = self.head
+        index = 0
+        while current and index < pos - 1:
+            current = current.next
+            index += 1
+        if current is None:
+            raise IndexError("Position out of range.")
+        new_node.next = current.next
+        current.next = new_node
+
+    def deletebyvalue(self, value):
+        """
+        Delete the first occurrence of a value.
+        Time Complexity: O(n)
+        """
+        if self.head is None:
+            raise ValueError("List is empty.")
+        if self.head.data == value:
+            self.head = self.head.next
+            return
+        current = self.head
+        while current.next and current.next.data != value:
+            current = current.next
+        if current.next is None:
+            raise ValueError("Value not found in list.")
+        current.next = current.next.next
+
+    def search(self, value):
+        """
+        Search for a value and return its index, or -1 if not found.
+        Time Complexity: O(n)
+        """
+        current = self.head
+        index = 0
+        while current:
+            if current.data == value:
+                return index
+            current = current.next
+            index += 1
+        return -1
+
+    def display(self):
+        """
+        Print all elements in the list.
+        Time Complexity: O(n)
+        """
+        elements = []
+        current = self.head
+        while current:
+            elements.append(current.data)
+            current = current.next
+        print("LinkedList:", elements)
+
+    def is_empty(self):
+        """
+        Check if the list is empty.
+        Time Complexity: O(1)
+        """
+        return self.head is None
+
+    def size(self):
+        """
+        Return the number of nodes in the list.
+        Time Complexity: O(n)
+        """
+        count = 0
+        current = self.head
+        while current:
+            count += 1
+            current = current.next
+        return count
+
+
+------------------ TEST CASES ------------------
+if name == "main":
+    ll = SinglyLinkedList()
+
+    # Test 1: Append elements
+    ll.append(10)
+    ll.append(20)
+    ll.append(30)
+    ll.display()  # Expected: [10, 20, 30]
+
+    # Test 2: Prepend element
+    ll.prepend(5)
+    ll.display()  # Expected: [5, 10, 20, 30]
+
+    # Test 3: Insert at position
+    ll.insertatposition(15, 2)
+    ll.display()  # Expected: [5, 10, 15, 20, 30]
+
+    # Test 4: Delete by value
+    ll.deletebyvalue(20)
+    ll.display()  # Expected: [5, 10, 15, 30]
+
+    # Test 5: Search for values
+    print("Index of 15:", ll.search(15))  # Expected: 2
+    print("Index of 100:", ll.search(100))  # Expected: -1
+
+    # Test 6: Size and empty check
+    print("Size:", ll.size())  # Expected: 4
+    print("Is empty?", ll.is_empty())  # Expected: False
